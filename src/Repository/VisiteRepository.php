@@ -41,6 +41,7 @@ class VisiteRepository extends ServiceEntityRepository
         }else{
             return $this->createQueryBuilder('v')
                     ->where('v.'.$champ.'=:valeur')
+                    #setParameter pour la sécurité
                     ->setParameter('valeur', $valeur)
                     ->orderBy('v.datecreation', 'DESC')->getQuery()->getResult();
         }
