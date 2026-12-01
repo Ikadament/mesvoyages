@@ -40,4 +40,24 @@ class VisiteRepositoryTest extends KernelTestCase {
         $repository->add($visite, true);
         $this->assertEquals($nbVisites + 1, $repository->count([]), "erreur lors de l'ajout");
     }
+    
+    public function testRemoveVisite(){
+        $repository = $this->recupRepository();
+        $visite = $this->newVisite();
+        $repository->add($visite, true);
+        $nbVisites = $repository->count([]);
+        $repository->remove($visite, true);
+        $this->assertEquals($nbVisites - 1, $repository->count([]), "erreur lors de la suppression");
+    }
+    
+    public function testFindByEqualValue(){
+        $repository = $this->recupRepository();
+        $visite = $this->newVisite();
+        $repository->add($visite, true);
+        $visites = $repository->findByEqualValue("ville", "New York");
+        $nbVisites = count($visites);
+        $this->assertEquals(1, $nbVisites);
+        $this->assertEquals("New York", $visites[0]->getVille());
+    }
+    
 }
