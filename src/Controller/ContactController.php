@@ -40,7 +40,7 @@ class ContactController extends AbstractController {
     public function sendEmail(MailerInterface $mailer, Contact $contact){
         $email = (new Email())
             ->from($contact->getEmail())
-            ->to('contact@mesvoyages.com')
+            ->to('voyages@alwaysdata.net')
             ->subject('Message cool du site')
             ->html($this->renderView(
                     'pages/_email.html.twig', [
